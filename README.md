@@ -42,10 +42,10 @@
 | | |
 |---|---|
 | 🎥 **Real-time webcam tracking** | MediaPipe HandLandmarker with 21 landmarks per hand, per frame |
-| 🧠 **Real ML model** | RandomForest classifier on 63 normalised landmark features — no GPU needed |
+| 🧠 **Real ML model** | RandomForest classifier on 63 normalised landmark features & no GPU needed |
 | 🖱️ **Full desktop control** | Move, click, double-click, drag & drop, scroll both ways, volume plus media & presentation modes |
 | 🛡️ **Safe by default** | `--dry-run` mode, confidence threshold, temporal voting, click cooldowns, mouse-corner failsafe |
-| 🎓 **Train on YOUR hand** | Built-in webcam data collector — ~150 samples per gesture is enough |
+| 🎓 **Train on YOUR hand** | Built-in webcam data collector  ~150 samples per gesture is enough |
 | ⚡ **Works instantly** | Ships with synthetic bootstrap data so the pipeline runs before you record anything |
 | 🧪 **Tested** | 26 unit tests + GitHub Actions CI |
 
