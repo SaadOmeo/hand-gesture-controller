@@ -1,0 +1,12 @@
+# Hand Gesture Controller - runtime + training dependencies
+# Recommended: Python 3.10 - 3.14 (MediaPipe Tasks API needs 3.10+)
+# NOTE: old tutorials pinning mediapipe==0.10.x break on Python 3.13+;
+# this project uses the current MediaPipe Tasks API, so leave it unpinned.
+
+opencv-python>=4.8.0
+mediapipe>=0.10.14
+numpy>=1.26
+scikit-learn>=1.3.0
+pandas>=2.0.0
+joblib>=1.3.0
+pyautogui>=0.9.54
