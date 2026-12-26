@@ -43,7 +43,7 @@
 |---|---|
 | 🎥 **Real-time webcam tracking** | MediaPipe HandLandmarker with 21 landmarks per hand, per frame |
 | 🧠 **Real ML model** | RandomForest classifier on 63 normalised landmark features — no GPU needed |
-| 🖱️ **Full desktop control** | Move, click, double-click, drag & drop, scroll both ways, volume — plus media & presentation modes |
+| 🖱️ **Full desktop control** | Move, click, double-click, drag & drop, scroll both ways, volume plus media & presentation modes |
 | 🛡️ **Safe by default** | `--dry-run` mode, confidence threshold, temporal voting, click cooldowns, mouse-corner failsafe |
 | 🎓 **Train on YOUR hand** | Built-in webcam data collector — ~150 samples per gesture is enough |
 | ⚡ **Works instantly** | Ships with synthetic bootstrap data so the pipeline runs before you record anything |
@@ -53,9 +53,9 @@
 
 | Gesture | Emoji | Command |
 |---|---|---|
-| Index finger only | ☝️ `point` | Move mouse cursor — follows your fingertip |
+| Index finger only | ☝️ `point` | Move mouse cursor - follows your fingertip |
 | Index + middle | ✌️ `victory` | Left click |
-| Index up + thumb out (finger gun) | 🔫 `finger_gun` | Double click — open files/apps |
+| Index up + thumb out (finger gun) | 🔫 `finger_gun` | Double click - open files/apps |
 | Open palm (5 fingers) | ✋ `open_palm` | Right click |
 | Closed fist | ✊ `fist` | **Drag & drop:** grabs the mouse button; move with ☝️ `point` to drag, change gesture to release |
 | Thumb up | 👍 `thumbs_up` | Volume up (repeats while held) |
@@ -68,7 +68,7 @@
 
 ### 🎛️ Modes: mouse · media · presentation
 
-The same 9 gestures, three jobs — pick with `--mode`:
+The same 9 gestures, three jobs pick with `--mode`:
 
 ```bash
 python main.py                    # 🖱️ mouse (default): table above
@@ -90,11 +90,11 @@ flowchart LR
 
 1. **Hand tracking — MediaPipe** finds 21 landmarks (wrist + every finger joint) per frame. This project uses the current **Tasks API** because the legacy `mp.solutions.hands` API was removed in newer MediaPipe/Python versions (it still falls back to legacy when available).
 2. **Feature engineering** (`src/features.py`): subtract the wrist landmark (translation invariance) and divide by wrist→middle-knuckle distance (scale invariance) → **63 features** (21 × xyz). The same ✌️ looks the same anywhere in frame, near or far.
-3. **Classifier — RandomForest** (scikit-learn, 300 trees): fast, CPU-only, accurate on 63 features, with confidence scores. Only predictions ≥ 70% count.
-4. **Temporal smoothing:** a gesture must win 3 of the last 5 frames before it acts — kills one-frame flicker.
+3. **Classifier : RandomForest** (scikit-learn, 300 trees): fast, CPU-only, accurate on 63 features, with confidence scores. Only predictions ≥ 70% count.
+4. **Temporal smoothing:** a gesture must win 3 of the last 5 frames before it acts kills one-frame flicker.
 5. **Controller** turns the winning gesture into a `pyautogui` action with cooldowns + cursor smoothing.
 
-**Why not train a CNN from scratch?** MediaPipe already solved the hard perception problem (finding the hand) on millions of images. We train only the small gesture-specific head — which is why 100–200 webcam samples per gesture is enough.
+**Why not train a CNN from scratch?** MediaPipe already solved the hard perception problem (finding the hand) on millions of images. We train only the small gesture-specific head which is why 100–200 webcam samples per gesture is enough.
 
 <details>
 <summary><b>Add your own gesture (3 steps)</b></summary>
@@ -108,7 +108,7 @@ flowchart LR
 ## 🚀 Quick Start
 
 **Requirements:** Python **3.10–3.14**, a webcam, ~200 MB disk space.
-*Windows / macOS / Linux — volume keys need a normal desktop session (Wayland may block synthetic input on Linux).*
+*Windows / macOS / Linux -- volume keys need a normal desktop session (Wayland may block synthetic input on Linux).*
 
 ### Windows (PowerShell)
 
@@ -150,7 +150,7 @@ python main.py --dry-run
 python main.py
 ```
 
-> **Safety:** `--dry-run` never touches your mouse/keyboard. In real mode, `pyautogui.FAILSAFE` is on — **slam your real mouse into any screen corner to abort instantly**, or press `Q` in the camera window.
+> **Safety:** `--dry-run` never touches your mouse/keyboard. In real mode, `pyautogui.FAILSAFE` is on **slam your real mouse into any screen corner to abort instantly**, or press `Q` in the camera window.
 
 ## 🎥 Make It Recognise YOUR Hand
 
@@ -210,7 +210,7 @@ hand-gesture-controller/
 | 👁️ Hand tracking | MediaPipe HandLandmarker (Tasks API) |
 | 🎥 Camera / drawing | OpenCV |
 | 🧠 Classifier | scikit-learn RandomForest (300 trees) |
-| 🔢 Features | NumPy — 63 translation/scale-invariant landmark features |
+| 🔢 Features | NumPy - 63 translation/scale-invariant landmark features |
 | 🖱️ OS control | PyAutoGUI |
 | 🐍 Language | Python 3.10–3.14 |
 
@@ -245,7 +245,7 @@ Run `python scripts/train_model.py` to train one.
 <details>
 <summary><b>Camera window opens but gestures don't trigger</b></summary>
 
-Run the diagnostic — it prints exactly what the pipeline sees, twice a second:
+Run the diagnostic .It prints exactly what the pipeline sees, twice a second:
 
 ```bash
 python scripts/diagnose.py     # show gestures slowly while it runs
@@ -253,14 +253,14 @@ python scripts/diagnose.py     # show gestures slowly while it runs
 
 - `hand=NO` always → camera/light/framing: sit in bright light, palm facing the camera at ~30–60 cm, whole hand in frame, and try `--camera 1` if the image is black. The app window now also shows **NO HAND DETECTED** in red in this case.
 - `hand=YES` but `ML=…` shows a low % → normal for the synthetic-trained model on a real hand. The default `--engine auto` falls back to the rule-based recogniser in this case; you can also force it with `--engine rules`.
-- `rule=None` → that pose isn't one of the 9 gestures, or a finger is being misread — the `fingers=[…]` list in the output shows which fingers the app thinks are up.
+- `rule=None` → that pose isn't one of the 9 gestures, or a finger is being misread the `fingers=[…]` list in the output shows which fingers the app thinks are up.
 - For best long-term accuracy, record your own samples with `scripts/collect_data.py` and retrain.
 </details>
 
 <details>
 <summary><b>Gesture never triggers, or the wrong one fires</b></summary>
 
-Hold it steady, well-lit, and fully in frame. Lower the bar with `--threshold 0.55`, and — most importantly — record your own samples with `scripts/collect_data.py` and retrain (see *Make It Recognise YOUR Hand* above).
+Hold it steady, well-lit, and fully in frame. Lower the bar with `--threshold 0.55`, and most importantly record your own samples with `scripts/collect_data.py` and retrain (see *Make It Recognise YOUR Hand* above).
 </details>
 
 <details>
@@ -271,11 +271,11 @@ Keep the hand steady (the cursor follows the index fingertip only for `point`). 
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started, run the tests, and add a new gesture.
+Issues and pull requests are welcome . see [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started, run the tests, and add a new gesture.
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE). MediaPipe model files remain under Google's MediaPipe terms; they are downloaded, not redistributed, by this repo.
+MIT - see [LICENSE](LICENSE). MediaPipe model files remain under Google's MediaPipe terms; they are downloaded, not redistributed, by this repo.
 
 ---
 
